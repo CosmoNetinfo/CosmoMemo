@@ -15,6 +15,7 @@ Pagine, progetti e **memoria persistente per Claude**, con Next.js e PostgreSQL 
 - Server MCP remoto con autorizzazione OAuth, consenso, PKCE S256, rinnovo e revoca dei token.
 - Backup JSON delle pagine, esportazione Markdown ed esportazione separata dei ricordi.
 - Importazione Markdown in blocchi anche tramite Claude, modifica di sezioni e singoli blocchi, ricerca nel contenuto con estratti.
+- Importazione dello zip di Notion (esportazione «Markdown e CSV») o della cartella di Obsidian compressa: **Importa**, anteprima con scelta delle pagine, rimozione di password e token riconosciuti. Immagini e allegati non vengono importati; resta il limite di 2 MB dello spazio cloud.
 - Revisioni individuali per pagine e attività, con unione delle modifiche indipendenti tra app e Claude.
 - Tipo e stato delle pagine, attività collegate ai progetti, cronologia con autore e ripristino di versioni, riepilogo delle novità dall’ultima lettura.
 
