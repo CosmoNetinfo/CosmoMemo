@@ -3,7 +3,7 @@ import {hash,resource,secretToken} from './security';
 import {store,type Store,type Row} from './store';
 export const SCOPES=['pages:read','pages:write','memory:read','memory:write'];
 export class OAuthError extends Error {constructor(readonly code:string,message:string,readonly status=400){super(message);}}
-export function redirectAllowed(value:string){try{const url=new URL(value);if(url.username||url.password||url.hash)return false;return ['https://claude.ai/api/mcp/auth_callback','https://claude.com/api/mcp/auth_callback'].includes(value)||(url.protocol==='http:'&&['127.0.0.1','localhost','[::1]'].includes(url.hostname)&&url.pathname==='/callback'&&!url.search);}catch{return false;}}
+export function redirectAllowed(value:string){try{const url=new URL(value);if(url.username||url.password||url.hash)return false;return ['https://claude.ai/api/mcp/auth_callback','https://claude.com/api/mcp/auth_callback','https://agent.meta.ai/api/hatch/oauth/callback'].includes(value)||(url.protocol==='http:'&&['127.0.0.1','localhost','[::1]'].includes(url.hostname)&&url.pathname==='/callback'&&!url.search);}catch{return false;}}
 export function scopes(value:unknown){const result=typeof value==='string'&&value.trim()?value.trim().split(/\s+/):SCOPES;if(result.some(s=>!SCOPES.includes(s)))throw new OAuthError('invalid_scope','Permessi non supportati.');return [...new Set(result)].join(' ');}
 export async function registerClient(body:Record<string,unknown>,db:Store=store()){
   if(!Array.isArray(body.redirect_uris)||!body.redirect_uris.length||body.redirect_uris.length>5||body.redirect_uris.some(x=>typeof x!=='string'||!redirectAllowed(x)))throw new OAuthError('invalid_redirect_uri','Sono consentiti i callback di Claude e localhost /callback.');
